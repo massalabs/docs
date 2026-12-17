@@ -23,7 +23,7 @@ cd massa && cargo build --release --features sandbox
 Create a keypair in massa-client:
 
 ```bash
-cd massa-client && cargo run
+cd client && cargo run
 wallet_generate_secret_key
 ```
 
@@ -34,13 +34,13 @@ For the rest of the tutorial we will use theses abbreviations:
 - `ADDR`: The address corresponding to PUBK
 
 Setup your node to use the secret you just generated as its public key and staking key:
-- modify or create the file `massa-node/config/node_privkey.key`:
+- modify or create the file `node/config/node_privkey.key`:
 
     ```bash
     {"secret_key":"SECRETK","public_key":"PUBK"}
     ```
 
-- modify the file `massa-node/base_config/initial_ledger.json`:
+- modify the file `node/base_config/initial_ledger.json`:
 
     ```javascript
     {
@@ -52,7 +52,7 @@ Setup your node to use the secret you just generated as its public key and staki
     }
     ```
 
-- CLEAR and modify the file `massa-node/base_config/initial_rolls.json`:
+- CLEAR and modify the file `node/base_config/initial_rolls.json`:
 
     ```javascript
     {
@@ -60,7 +60,7 @@ Setup your node to use the secret you just generated as its public key and staki
     }
     ```
 
-- You also have to modify the file `massa-client/base_config/config.toml` to match the same ChainID as a Sandbox node, as it defaults to the Mainnet ChainID of 77658377.
+- You also have to modify the file `client/base_config/config.toml` to match the same ChainID as a Sandbox node, as it defaults to the Mainnet ChainID of 77658377.
     ```toml
     ...
     chain_id = 77
@@ -69,13 +69,13 @@ Setup your node to use the secret you just generated as its public key and staki
 
 You can now launch your node:
 ```bash
-cd massa-node && cargo run --features sandbox
+cd node && cargo run --features sandbox
 ```
 
 On your client run the following command to add your secret key as staking key:
 
 ```bash
-cd massa-client && cargo run node_start_staking ADDR
+cd client && cargo run node_start_staking ADDR
 ```
 
 The local network and your node will start after 10 seconds. Once it is started, you can interact with it using the CLI
