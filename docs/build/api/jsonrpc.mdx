@@ -16,7 +16,7 @@ The Massa JSON-RPC API is split into two parts:
 - **Public API**: used for blockchain interactions. Default port: 33035 e.g. `http://localhost:33035`
 
 The complete Massa [OpenRPC](https://spec.open-rpc.org/) specification is available
-[here](https://raw.githubusercontent.com/massalabs/massa/main/massa-node/base_config/openrpc.json).
+[here](https://raw.githubusercontent.com/massalabs/massa/MAIN.6.0/massa-node/base_config/openrpc.json).
 
 The [Interactive API Specification](https://playground.open-rpc.org/?schemaUrl=https://mainnet.massa.net/api/v2&uiSchema[appBar][ui:input]=false&uiSchema[appBar][ui:inputPlaceholder]=Enter+Massa+JSON-RPC+server+URL&uiSchema[appBar][ui:logoUrl]=https://massa.net/favicons/favicon.ico&uiSchema[appBar][ui:splitView]=false&uiSchema[appBar][ui:darkMode]=false&uiSchema[appBar][ui:title]=Massa&uiSchema[appBar][ui:examplesDropdown]=false&uiSchema[methods][ui:defaultExpanded]=false&uiSchema[methods][ui:methodPlugins]=true&uiSchema[params][ui:defaultExpanded]=false)
 documents every available method and allows you to play with the API.
@@ -1061,7 +1061,7 @@ When a call to Massa API fails, it **MUST** return a valid JSON-RPC
 | -32005   | Method not allowed     | Indicates that the server knows the request method, but the target resource doesn't support this method                  |
 | -32006   | Send channel error     | Send channel error                                                                                                       |
 | -32007   | Receive channel error  | Receive channel error                                                                                                    |
-| -32008   | Massa hash error       | `massa_hash` error                                                                                                       |
+| -32008   | Core hash error        | `core_hash` error (`massa_hash` error in MAIN.6.0 and earlier)                                                           |
 | -32009   | Consensus error        | Error from Consensus module                                                                                              |
 | -32010   | Execution error        | Error from Execution module                                                                                              |
 | -32012   | Protocol error         | Error from Protocol module                                                                                               |

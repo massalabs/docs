@@ -25,7 +25,7 @@ Simply run the binaries you downloaded in the previous step:
 
 **Configure the node**
 
-Default configuration is available [here](https://github.com/massalabs/massa/blob/main/massa-node/base_config/config.toml).
+Default configuration is available [here](https://github.com/massalabs/massa/blob/MAIN.6.0/massa-node/base_config/config.toml).
 
 You can override the default configuration via massa-node/config/config.toml file.
 
@@ -78,6 +78,16 @@ Alternatively, if you've **read and fully approved** the Massa Community
 
 ## If your node was installed from source code (advanced installation)
 
+:::info
+
+In the source repository, the node and client directories are named `node` and `client`. In `MAIN.6.0` and earlier, they
+are named `massa-node` and `massa-client`: use those names instead if you checked out one of these versions.
+
+The binary releases still use `massa-node` and `massa-client`. When another page of this documentation mentions a path such as
+`massa-node/config/config.toml`, the equivalent in the source repository is `node/config/config.toml`.
+
+:::
+
 ### On Ubuntu / MacOS
 
 **Start the node**
@@ -85,7 +95,7 @@ Alternatively, if you've **read and fully approved** the Massa Community
 In a first window:
 
 ```shell
-cd massa/massa-node/
+cd massa/node/
 ```
 
 Launch the node, on Ubuntu:
@@ -123,7 +133,7 @@ RUST_BACKTRACE=full cargo run --release -- -p <PASSWORD> -a > logs.txt 2>&1
 On a second window:
 
 ```shell
-cd massa/massa-client/
+cd massa/client/
 ```
 
 Then:
@@ -149,7 +159,7 @@ Please wait until the directories are built before moving to the next step.
 
 - Open Windows Power Shell or Command Prompt on a first window
     - Type: ```cd massa```
-    - Type: ```cd massa-node```
+    - Type: ```cd node```
     - Type: ```cargo run --release -- -p <PASSWORD>```
 
 Replace `<PASSWORD>` with a password. You will need this password to restart your node. You should leave the window
@@ -165,7 +175,7 @@ Alternatively, if you've **read and fully approved** the Massa Community
 
 - Open Windows Power Shell or Command Prompt on a second window
     - Type: cd massa
-    - Type: cd massa-client
+    - Type: cd client
     - Type: ```cargo run --release -- -p <PASSWORD>```
 
 Replace `<PASSWORD>` with a password. You will need this password to restart your client.
